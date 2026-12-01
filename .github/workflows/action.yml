@@ -86,6 +86,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Translation check
+        run: npm run i18n:check
+
       - name: Build project
         run: npm run build
 
