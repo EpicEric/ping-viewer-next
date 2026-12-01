@@ -11,6 +11,7 @@ import './styles/tailwind.css';
 import { registerPlugins } from '@/plugins';
 
 import { createPinia } from 'pinia';
+import { initLocale } from '@/i18n/resolve';
 // Components
 import App from './App.vue';
 
@@ -24,3 +25,9 @@ registerPlugins(app);
 
 app.use(pinia);
 app.mount('#app');
+
+// Not awaited: the interface starts in the browser's language and only switches once a vehicle
+// reports its own, so a slow or missing answer never delays the first paint.
+initLocale().catch((error) => {
+  console.error('Failed to resolve the interface language:', error);
+});
